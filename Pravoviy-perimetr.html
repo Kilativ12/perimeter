@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Правовий периметр</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0b0f19; color: #f3f4f6;
+    }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 20px;
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 30px; background-color: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: #ffffff; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase; font-size: 1.1rem;
+    }
+    .logo-icon {
+      width: 24px; height: 24px; border: 1px solid #3b82f6;
+      transform: rotate(45deg); display: flex; align-items: center; justify-content: center;
+    }
+    .logo-dot { width: 8px; height: 8px; background-color: #3b82f6; }
+    .nav-links { display: flex; gap: 25px; }
+    .nav-links a {
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; color: #9ca3af; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: #3b82f6; }
+    
+    section { max-width: 1200px; margin: 0 auto; padding: 120px 20px 60px 20px; }
+    .hero-section { 
+      min-height: 80vh; display: flex; flex-direction: column; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; right: 0; top: 10%; width: 45%; height: 70%;
+      background: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80') center/cover no-repeat;
+      opacity: 0.25; border: 1px solid rgba(59, 130, 246, 0.2); box-shadow: 0 0 30px rgba(59, 130, 246, 0.1);
+      border-radius: 4px; display: none;
+    }
+    @media (min-width: 992px) { .hero-bg { display: block; } }
+
+    .subtitle { font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: #3b82f6; margin-bottom: 15px; display: block; }
+    h1 { font-size: 3.5rem; font-weight: 300; margin: 0 0 25px 0; color: #ffffff; max-width: 650px; }
+    h2 { font-size: 2.5rem; font-weight: 300; color: #ffffff; margin-bottom: 20px; }
+    .description { color: #9ca3af; font-size: 1.15rem; line-height: 1.7; max-width: 700px; margin-bottom: 40px; }
+    
+    .btn-group { display: flex; gap: 15px; flex-wrap: wrap; }
+    .btn { padding: 12px 24px; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; display: inline-block; text-align: center; }
+    .btn-primary { border: 1px solid #3b82f6; color: #3b82f6; }
+    .btn-primary:hover { background-color: rgba(59, 130, 246, 0.1); box-shadow: 0 0 15px rgba(59, 130, 246, 0.2); }
+    .btn-secondary { border: 1px solid rgba(255, 255, 255, 0.1); color: #9ca3af; }
+    .btn-secondary:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.3); }
+    .btn-sm { padding: 8px 16px; font-size: 0.65rem; }
+
+    .grid-2 { display: grid; grid-template-cols: 1fr; gap: 40px; padding: 40px 0; align-items: center; }
+    @media (min-width: 992px) { .grid-2 { grid-template-cols: 1fr 1fr; } }
+    
+    .section-img {
+      width: 100%; height: 350px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5); object-fit: cover;
+    }
+
+    .card { border: 1px solid rgba(255, 255, 255, 0.08); padding: 40px; background-color: rgba(15, 23, 42, 0.4); }
+    .card h3 { font-size: 1.1rem; letter-spacing: 0.15em; text-transform: uppercase; color: #3b82f6; margin-top: 0; margin-bottom: 25px; }
+    .principles-list { list-style: none; padding: 0; margin: 0; }
+    .principles-list li { margin-bottom: 15px; color: #9ca3af; font-size: 0.95rem; }
+    .principles-list strong { color: #ffffff; }
+    
+    .timeline { position: relative; max-width: 800px; margin: 50px 0; padding-left: 30px; border-left: 1px solid rgba(255, 255, 255, 0.1); }
+    .timeline-item { position: relative; margin-bottom: 40px; }
+    .timeline-dot { position: absolute; left: -36px; top: 5px; width: 10px; height: 10px; background-color: #3b82f6; transform: rotate(45deg); }
+    .timeline-title { font-size: 1.3rem; color: #ffffff; margin: 0 0 10px 0; }
+    .timeline-desc { color: #9ca3af; font-size: 0.95rem; line-height: 1.6; margin: 0; }
+    
+    .results-grid {
+      display: grid;
+      grid-template-cols: 1fr;
+      gap: 20px;
+      margin-top: 40px;
+    }
+    @media (min-width: 600px) { .results-grid { grid-template-cols: repeat(2, 1fr); } }
+    @media (min-width: 992px) { .results-grid { grid-template-cols: repeat(3, 1fr); } }
+    
+    .result-card {
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background-color: rgba(15, 23, 42, 0.3);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+    }
+    .result-card:hover {
+      border-color: #3b82f6;
+      background-color: rgba(15, 23, 42, 0.6);
+      transform: translateY(-2px);
+    }
+    .result-icon {
+      font-size: 1.5rem; color: #3b82f6; margin-bottom: 15px;
+    }
+    .result-card h4 {
+      margin: 0 0 10px 0; font-size: 1.1rem; color: #ffffff; font-weight: 400;
+    }
+    .result-card p {
+      margin: 0 0 20px 0; font-size: 0.85rem; color: #9ca3af; line-height: 1.5;
+    }
+
+    .feedback-grid {
+      display: grid;
+      grid-template-cols: 1fr;
+      gap: 40px;
+      margin-top: 40px;
+    }
+    @media (min-width: 992px) { .feedback-grid { grid-template-cols: 12fr 13fr; } }
+
+    .blog-preview {
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background-color: rgba(15, 23, 42, 0.2);
+      margin-bottom: 20px;
+      overflow: hidden;
+      display: flex;
+      gap: 20px;
+    }
+    .blog-img { width: 120px; height: 100%; object-fit: cover; border-right: 1px solid rgba(255, 255, 255, 0.05); }
+    .blog-content { padding: 15px; display: flex; flex-direction: column; justify-content: center; }
+    .blog-content h5 { margin: 0 0 5px 0; color: #ffffff; font-size: 1rem; }
+    .blog-content p { margin: 0 0 10px 0; color: #9ca3af; font-size: 0.8rem; line-height: 1.4; }
+
+    .form-container { border: 1px solid rgba(255, 255, 255, 0.08); padding: 40px; background-color: rgba(15, 23, 42, 0.4); }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 8px; }
+    .form-control { width: 100%; box-sizing: border-box; background-color: #0b0f19; border: 1px solid rgba(255, 255, 255, 0.15); padding: 12px; color: #ffffff; font-size: 0.9rem; }
+    .form-control:focus { border-color: #3b82f6; outline: none; }
+    .btn-submit { width: 100%; padding: 15px; background-color: #3b82f6; color: #ffffff; border: none; font-weight: 600; cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem; transition: background 0.3s; }
+    .btn-submit:hover { background-color: #2563eb; }
+
+    footer { border-top: 1px solid rgba(255, 255, 255, 0.08); margin-top: 100px; padding: 60px 20px; background-color: #070a12; }
+    .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-cols: 1fr; gap: 40px; }
+    @media (min-width: 768px) { .footer-grid { grid-template-cols: 1fr 1fr 1fr; } }
+    .footer-col h4 { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: #3b82f6; margin-bottom: 20px; }
+    .footer-col p, .footer-col span { font-size: 0.85rem; color: #9ca3af; line-height: 1.6; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.85rem; color: #9ca3af; text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: #ffffff; }
+    .footer-bottom { max-width: 1200px; margin: 60px auto 0 auto; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.05); display: flex; justify-content: space-between; font-size: 0.75rem; color: #4b5563; }
+    
+    iframe, #base44-badge, .base44-badge, [class*="badge"] { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a class="logo" href="#home">
+        <div class="logo-icon"><div class="logo-dot"></div></div>
+        <span>Правовий периметр</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Головна</a>
+        <a href="#about">Про нас</a>
+        <a href="#tasks">Наші завдання</a>
+        <a href="#results">Результати дослідження</a>
+        <a href="#feedback">Зворотній зв'язок</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="hero-section">
+      <div class="hero-bg"></div>
+      <span class="subtitle">Цифрова фортеця захисту</span>
+      <h1>Правовий периметр</h1>
+      <p class="description">
+        Непорушний цифровий захист для правової оборони та захисту прав людини. Забезпечуємо структуровані дослідження, аналіз правового поля та публікацію критично важливих аналітичних матеріалів.
+      </p>
+      <div class="btn-group">
+        <a href="#results" class="btn btn-primary">Матеріали дослідження</a>
+        <a href="#about" class="btn btn-secondary">Про проєкт</a>
+      </div>
+    </section>
+
+    <section id="about" style="border-top: 1px solid rgba(255, 255, 255, 0.05);">
+      <div class="grid-2">
+        <div>
+          <span class="subtitle">Про проєкт</span>
+          <h2>Наша місія та правозахист</h2>
+          <p class="description" style="font-size: 1rem; margin-bottom: 20px;">
+            «Правовий периметр» створений для формування надійного фундаменту в царині захисту прав громадян, систематизації юридичних досліджень та підвищення правової культури суспільства.
+          </p>
+          <p class="description" style="font-size: 1rem;">
+            Ми об'єднуємо глибокий аналітика-моніторинг правових ініціатив та практичну підтримку, щоб кожен відчував себе захищеним у сучасному правовому полі.
+          </p>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Сучасна геометрія та структуровані лінії" class="section-img">
+        </div>
+      </div>
+    </section>
+
+    <section id="tasks" style="border-top: 1px solid rgba(255, 255, 255, 0.05);">
+      <div class="grid-2" style="direction: rtl;">
+        <div style="direction: ltr;">
+          <span class="subtitle">Наші завдання</span>
+          <h2>Лінія захисту</h2>
+          <p class="description">Кожне наше завдання — це ланка в периметрі захисту, що оточує права кожної людини.</p>
+          
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h3 class="timeline-title">Дослідження правового поля</h3>
+              <p class="timeline-desc">Аналіз чинного законодавства, моніторинг дотримання ключових прав та виявлення колізій.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <h3 class="timeline-title">Створення звітів та медіа-вмісту</h3>
+              <p class="timeline-desc">Візуалізація даних, підготовка презентацій, ментальних карт та комплексних аналітичних довідок.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="Аналітика" class="section-img">
+        </div>
+      </div>
+    </section>
+
+    <section id="results" style="border-top: 1px solid rgba(255, 255, 255, 0.05);">
+      <span class="subtitle">Матеріали проєкту</span>
+      <h2>Результати дослідження</h2>
+      <p class="description">Повний перелік напрацьованих інформаційних, візуальних та аналітичних матеріалів нашого правового дослідження.</p>
+      
+      <div class="results-grid">
+        <div class="result-card">
+          <div>
+            <div class="result-icon">📊</div>
+            <h4>Гугл презентація</h4>
+            <p>Візуальна доповідь, яка розкриває ключові аспекти та етапи розгортання проєкту.</p>
+          </div>
+          <a href="#" target="_blank" class="btn btn-primary btn-sm">Відкрити</a>
+        </div>
+
+        <div class="result-card">
+          <div>
+            <div class="result-icon">📅</div>
+            <h4>План проєкту</h4>
+            <p>Детальний графік реалізації, часові межі, дедлайни та етапи правових досліджень.</p>
+          </div>
+          <a href="#" target="_blank" class="btn btn-primary btn-sm">Переглянути</a>
+        </div>
+
+        <div class="result-card">
+          <div>
+            <div class="result-icon">🔖</div>
+            <h4>Закладки</h4>
+            <p>Колекція важливих нормативно-правових актів, посилань та джерел офіційних даних.</p>
+          </div>
+          <a href="#" target="_blank" class="btn btn-primary btn-sm">Відкрити джерела</a>
+        </div>
+
+        <div class="result-card">
+          <div>
+            <div class="result-icon">☁️</div>
+            <h4>Хмара слів</h4>
+            <p>Візуалізація частоти використання юридичних термінів та базових концепцій захисту.</p>
+          </div>
+          <a href="#" target="_blank" class="btn btn-primary btn-sm">Дивитись</a>
+        </div>
+
+        <div class="result-card">
+          <div>
+            <div class="result-icon">🧠</div>
+            <h4>Ментальна карта</h4>
+            <p>Інтерактивна логічна схема взаємозв'язків між елементами правового захисту периметра.</p>
+          </div>
+          <a href="#" target="_blank" class="btn btn-primary btn-sm">Відкрити карту</a>
+        </div>
+
+        <div class="result-card">
+          <div>
+            <div class="result-icon">📄</div>
+            <h4>Аналітичний звіт</h4>
+            <p>Ґрунтовне текстове дослідження правової проблематики з висновками та пропозиціями.</p>
+          </div>
+          <a href="#" target="_blank" class="btn btn-primary btn-sm">Читати звіт</a>
+        </div>
+
+        <div class="result-card">
+          <div>
+            <div class="result-icon">📈</div>
+            <h4>Звітна презентація</h4>
+            <p>Фінальний демонстраційний матеріал для захисту результатів перед аудиторією.</p>
+          </div>
+          <a href="#" target="_blank" class="btn btn-primary btn-sm">Запустити</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedback" style="border-top: 1px solid rgba(255, 255, 255, 0.05);">
+      <span class="subtitle">Взаємодія</span>
+      <h2>Зворотній зв'язок</h2>
+      <p class="description">Переглядайте актуальні дописи нашого Блогу або залиште свої відповіді в офіційній Анкеті.</p>
+      
+      <div class="feedback-grid">
+        <div>
+          <h3 style="font-size: 1.2rem; color: #ffffff; font-weight: 400; margin-bottom: 20px; letter-spacing: 0.1em; text-transform: uppercase;">Блог проєкту</h3>
+          
+          <div class="blog-preview">
+            <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=200&q=80" alt="Книги та знання" class="blog-img">
+            <div class="blog-content">
+              <h5>Старт досліджень периметра</h5>
+              <p>Окрелено перші вектори безпеки правового моніторингу та захисту прав у цифрову епоху...</p>
+              <a href="#" style="color: #3b82f6; font-size: 0.75rem; text-decoration: none;">Читати далі →</a>
+            </div>
+          </div>
+
+          <div class="blog-preview">
+            <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=200&q=80" alt="Документи" class="blog-img">
+            <div class="blog-content">
+              <h5>Юридичні колізії сучасності</h5>
+              <p>Аналіз останніх змін у законодавстві та їхнього впливу на базові свободи громадян...</p>
+              <a href="#" style="color: #3b82f6; font-size: 0.75rem; text-decoration: none;">Читати далі →</a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size: 1.2rem; color: #ffffff; font-weight: 400; margin-bottom: 20px; letter-spacing: 0.1em; text-transform: uppercase;">Анкета опитування</h3>
+          <div class="form-container">
+            <form onsubmit="event.preventDefault(); alert('Дякуємо! Анкету успішно надіслано.');">
+              <div class="form-group">
+                <label>Ваше ім'я та прізвище</label>
+                <input type="text" class="form-control" placeholder="Введіть ПІБ" required>
+              </div>
+              <div class="form-group">
+                <label>Контактний E-mail</label>
+                <input type="email" class="form-control" placeholder="email@example.com" required>
+              </div>
+              <div class="form-group">
+                <label>Ваші враження від результатів дослідження</label>
+                <textarea class="form-control" rows="3" placeholder="Чи були корисними матеріали? Що варто покращити?" style="resize: none;" required></textarea>
+              </div>
+              <button type="submit" class="btn-submit">Надіслати анкету</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="margin-bottom: 20px;">
+          <div class="logo-icon"><div class="logo-dot"></div></div>
+          <span>Правовий периметр</span>
+        </div>
+        <p>Надійний цифровий та аналітичний захист людських прав і свобод у сучасному законодавчому полі.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навігація</h4>
+        <div class="footer-links">
+          <a href="#home">Головна</a>
+          <a href="#about">Про нас</a>
+          <a href="#tasks">Наші завдання</a>
+          <a href="#results">Результати дослідження</a>
+          <a href="#feedback">Зворотній зв'язок</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <p>info@pravovyy-perymetr.ua<br>Офіційний сайт проєкту<br>Україна</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Правовий периметр. Усі права захищено.</span>
+      <span>Захищаємо права — зміцнюємо суспільство</span>
+    </div>
+  </footer>
+
+</body>
+</html>
